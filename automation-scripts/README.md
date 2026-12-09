@@ -1,21 +1,13 @@
-# Automation Scripts Lab
+# lab.local — Automation Scripts
 
-## Lab Objectives
-- Build and deploy automation scripts
-- Implement CI/CD pipelines
-- Create self-healing scripts
-- Manage configuration as code
-- Automate lab provisioning and teardown
+## PowerShell Scripts
 
-## Lab Environment
-- CI/CD: [REDACTED_IP]
-- Provisioning: [REDACTED_IP]
-- Scripting languages: Bash, Python, PowerShell
+- AD auditing: Checks domain controller health, replication status, and FSMO roles
+- DHCP auditing: Verifies DHCP failover status, lease statistics, and scope options
+- Service health: Checks Windows service status and dependencies
 
-## Exercises
-- [ ] Write provisioning scripts
-- [ ] Configure CI/CD pipeline
-- [ ] Implement self-healing logic
-- [ ] Create config management scripts
-- [ ] Automate lab lifecycle
-- [ ] Write documentation for scripts
+## Bash Scripts
+
+- Linux VM health checks: CPU, memory, disk, network monitoring
+- Mail service checks: Postfix and Dovecot status verification
+- Prometheus metrics collection: Scheduled metric scraping

@@ -1,23 +1,29 @@
-# Linux Observability Lab
+# lab.local — Linux Observability
 
-## Lab Objectives
-- Deploy and monitor Linux systems
-- Implement logging and log aggregation
-- Set up metrics collection and alerting
-- Correlate logs across infrastructure
-- Analyze system performance and anomalies
+## VM Fleet
 
-## Lab Environment
-- Hosts: [REDACTED_IP]
-- Logging: [REDACTED_IP]
-- Metrics: [REDACTED_IP]
-- Alerting: [REDACTED_IP]
+| VM | Distribution |
+|---|---|
+| linux-01 | Debian |
+| linux-02 | Alpine |
+| linux-03 | AlmaLinux |
+| linux-04 | Arch Linux |
 
-## Exercises
-- [ ] Configure syslog servers
-- [ ] Deploy Prometheus and Grafana
-- [ ] Set up alerting rules
-- [ ] Implement log rotation
-- [ ] Create dashboards
-- [ ] Simulate system anomalies
-- [ ] Investigate log correlations
+## Mail Services
+
+Postfix and Dovecot are deployed on the Linux fleet. Mail is integrated over LDAPS (TLS) using certificates issued by the lab-DC-PDC-CA PKI.
+
+## Metrics Collection
+
+Prometheus collects metrics from all Linux VMs. The fleet is monitored via the Prometheus exporter.
+
+## Dashboards
+
+Grafana hosts dashboards for:
+- System metrics (CPU, memory, disk, network)
+- Mail service health (Postfix, Dovecot)
+- Network metrics (OPNsense)
+
+## NOC Portal
+
+Dashy serves as the internal NOC portal, providing a centralized gateway to all lab services.

@@ -1,19 +1,28 @@
-# Networking Security Lab
+# lab.local — Networking & Security
 
-## Lab Objectives
-- Configure and monitor network security appliances
-- Implement intrusion detection and prevention systems
-- Analyze network traffic for security threats
-- Document security incidents and post-mortems
+## Virtual Switches
 
-## Lab Environment
-- Network topology: [REDACTED_IP]
-- Security appliances: [REDACTED_IP]
-- Monitoring: SIEM integration configured
+- **vSW-WAN**: External virtual switch connecting to the Internet via NAT on OPNsense.
+- **vSW-Lab**: Internal virtual switch carrying all lab VLANs.
 
-## Exercises
-- [ ] Configure firewall rules
-- [ ] Set up IDS/IPS sensors
-- [ ] Perform network segmentation
-- [ ] Conduct vulnerability scanning
-- [ ] Review security logs daily
+## VLAN Segmentation
+
+| VLAN | Name | Purpose |
+|---|---|---|
+| 10 | Core Services | AD, DNS, DHCP, PKI, IIS, Mail, Prometheus, Grafana |
+| 20 | Campus LAN | Windows 11 Client VMs |
+
+## OPNsense Inter-VLAN Routing
+
+OPNsense performs inter-VLAN routing between Core Services and Campus LAN. Routing is configured with static routes and NAT for Internet access.
+
+## Firewall Segmentation
+
+Firewall rules enforce segmentation:
+- Core Services VLAN can reach the Internet via NAT
+- Campus LAN VLAN can reach Core Services (DNS, DHCP) and the Internet via NAT
+- Cross-VLAN access is restricted by default
+
+## DHCP Relay
+
+OPNsense DHCP Relay is configured to forward DHCP requests from the Campus LAN VLAN to both PDC and ADC. Both servers act as DHCP servers with failover enabled.
